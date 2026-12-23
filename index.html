@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aaliyah & Asaad | Save the Date</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  background: #641d2b;
+  color: #4b2630;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* ENVELOPE */
+#envelopeScreen {
+  position: fixed;
+  inset: 0;
+  background: #641d2b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  transition: opacity 1s ease;
+}
+
+.envelope {
+  width: 300px;
+  height: 200px;
+  background: #eadbc4;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 10px 35px #321018;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 150px solid transparent;
+  border-right: 150px solid transparent;
+  border-top: 110px solid #d4b99d;
+  transform-origin: top;
+  transition: transform 1s;
+  z-index: 2;
+}
+
+.envelope.open::before {
+  transform: rotateX(180deg);
+}
+
+.seal {
+  position: absolute;
+  top: 85px;
+  left: 125px;
+  width: 50px;
+  height: 50px;
+  background: #7d293b;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+
+.envelopeText {
+  position: absolute;
+  bottom: 15px;
+  width: 100%;
+  text-align: center;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+/* MAIN POSTCARD */
+#mainContent {
+  display: none;
+  width: 100%;
+  max-width: 850px;
+  background: #f7f0e5;
+  padding: 15px;
+  box-shadow: 0 15px 50px #321018;
+}
+
+.postcard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 470px;
+  border: 1px solid #c9b49a;
+}
+
+.photoSide {
+  padding: 25px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.photoSide img {
+  width: 100%;
+  height: 310px;
+  object-fit: cover;
+  border-radius: 150px 150px 0 0;
+}
+
+.photoSide h1 {
+  font-size: 36px;
+  font-weight: normal;
+  margin: 18px 0 5px;
+}
+
+.photoSide p {
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+.infoSide {
+  padding: 45px 30px;
+  text-align: center;
+  border-left: 1px solid #d7c6b2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.infoSide h2 {
+  font-size: 32px;
+  font-weight: normal;
+  line-height: 1.3;
+}
+
+.infoSide p {
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.ornament {
+  color: #8c3948;
+  font-size: 25px;
+  margin: 10px;
+}
+
+button {
+  background: #752b3b;
+  color: #fff8ed;
+  border: none;
+  padding: 14px 22px;
+  font-family: Georgia, serif;
+  letter-spacing: 1px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+button:hover {
+  background: #4e1825;
+}
+
+.replay {
+  display: block;
+  margin: 15px auto 0;
+  background: transparent;
+  color: #f7f0e5;
+  text-decoration: underline;
+}
+
+/* GUEST FORM POPUP */
+#guestModal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 5, 10, 0.75);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 20;
+}
+
+.modalContent {
+  background: #f7f0e5;
+  padding: 35px;
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  text-align: center;
+}
+
+.modalContent h2 {
+  font-weight: normal;
+  font-size: 28px;
+}
+
+.modalContent label {
+  display: block;
+  text-align: left;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.modalContent input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 7px;
+  border: 1px solid #c9b49a;
+  background: #fffdf9;
+  font-family: Georgia, serif;
+}
+
+.close {
+  position: absolute;
+  right: 15px;
+  top: 8px;
+  font-size: 25px;
+  cursor: pointer;
+  color: #752b3b;
+}
+
+#formMessage {
+  font-size: 14px;
+  margin-top: 15px;
+}
+
+@media (max-width: 650px) {
+  .postcard {
+    grid-template-columns: 1fr;
+  }
+
+  .infoSide {
+    border-left: none;
+    border-top: 1px solid #d7c6b2;
+    padding: 30px 20px;
+  }
+
+  .photoSide img {
+    height: 260px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENVELOPE OPENING -->
+<div id="envelopeScreen">
+  <div>
+    <div class="envelope" id="envelope">
+      <div class="seal">A ♡</div>
+      <div class="envelopeText">A SPECIAL INVITATION</div>
+    </div>
+    <button class="replay" onclick="openEnvelope()">
+      Open invitation
+    </button>
+  </div>
+</div>
+
+<!-- POSTCARD -->
+<div id="mainContent">
+
+  <div class="postcard">
+
+    <div class="photoSide">
+      <img src="couple-photo.jpg" alt="Aaliyah and Asaad">
+      <h1>Aaliyah & Asaad</h1>
+      <p>TOGETHER WITH THEIR FAMILIES</p>
+    </div>
+
+    <div class="infoSide">
+      <div class="ornament">✿</div>
+
+      <p>PLEASE SAVE THE DATE</p>
+
+      <h2>
+        We're Getting<br>
+        Married!
+      </h2>
+
+      <div class="ornament">♡</div>
+
+      <h2>August 7, 2027</h2>
+
+      <p>Weston, Florida</p>
+
+      <p>We can't wait to celebrate with you!</p>
+
+      <button onclick="openModal()">
+        Give Your Info
+      </button>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- GUEST INFORMATION POPUP -->
+<div id="guestModal">
+  <div class="modalContent">
+
+    <span class="close" onclick="closeModal()">&times;</span>
+
+    <div class="ornament">♡</div>
+
+    <h2>Stay Connected</h2>
+
+    <p>Please share your contact information with us!</p>
+
+    <form id="guestForm">
+
+      <label for="guestName">Full Name</label>
+      <input
+        type="text"
+        id="guestName"
+        name="name"
+        placeholder="Your full name"
+        required
+      >
+
+      <label for="guestEmail">Email Address</label>
+      <input
+        type="email"
+        id="guestEmail"
+        name="email"
+        placeholder="Your email address"
+        required
+      >
+
+      <label for="guestPhone">Phone Number (Optional)</label>
+      <input
+        type="tel"
+        id="guestPhone"
+        name="phone"
+        placeholder="Your phone number"
+      >
+
+      <button class="submit" type="submit">
+        Submit Information
+      </button>
+
+    </form>
+
+    <p id="formMessage"></p>
+
+  </div>
+</div>
+
+<script>
+
+/* ENVELOPE ANIMATION */
+function openEnvelope() {
+  const envelope = document.getElementById("envelope");
+  const screen = document.getElementById("envelopeScreen");
+
+  envelope.classList.add("open");
+
+  setTimeout(() => {
+    screen.style.opacity = "0";
+
+    setTimeout(() => {
+      screen.style.display = "none";
+      document.getElementById("mainContent").style.display = "block";
+    }, 1000);
+
+  }, 1000);
+}
+
+/* AUTOMATIC OPEN */
+window.addEventListener("load", () => {
+  setTimeout(openEnvelope, 1200);
+});
+
+/* POPUP CONTROLS */
+function openModal() {
+  document.getElementById("guestModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("guestModal").style.display = "none";
+}
+
+/* GOOGLE SHEETS CONNECTION */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwKGXyYk9y_MA4VTT6z0RX2Zj7VSpAKDjJiWz9-fai5VhGz7myEs__3d8fEX_-puqRX/exec";
+
+document.getElementById("guestForm")
+.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  const button = this.querySelector(".submit");
+  const message = document.getElementById("formMessage");
+
+  button.disabled = true;
+  button.textContent = "Submitting...";
+
+  try {
+
+    const formData = new FormData(this);
+    const params = new URLSearchParams(formData);
+
+    await fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: params
+    });
+
+    message.textContent =
+      "Thank you! Your information has been submitted.";
+
+    this.reset();
+
+  } catch (error) {
+
+    message.textContent =
+      "Something went wrong. Please try again.";
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "Submit Information";
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
