@@ -85,7 +85,7 @@ body {
   font-size: 12px;
 }
 
-/* MAIN POSTCARD */
+/* POSTCARD */
 #mainContent {
   display: none;
   width: 100%;
@@ -167,6 +167,11 @@ button {
 
 button:hover {
   background: #4e1825;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .replay {
@@ -253,13 +258,14 @@ button:hover {
 
 <body>
 
-<!-- ENVELOPE OPENING -->
+<!-- ENVELOPE -->
 <div id="envelopeScreen">
   <div>
     <div class="envelope" id="envelope">
       <div class="seal">A ♡</div>
       <div class="envelopeText">A SPECIAL INVITATION</div>
     </div>
+
     <button class="replay" onclick="openEnvelope()">
       Open invitation
     </button>
@@ -273,11 +279,14 @@ button:hover {
 
     <div class="photoSide">
       <img src="couple-photo.jpg" alt="Aaliyah and Asaad">
+
       <h1>Aaliyah & Asaad</h1>
+
       <p>TOGETHER WITH THEIR FAMILIES</p>
     </div>
 
     <div class="infoSide">
+
       <div class="ornament">✿</div>
 
       <p>PLEASE SAVE THE DATE</p>
@@ -300,12 +309,14 @@ button:hover {
       </button>
 
     </div>
+
   </div>
 
 </div>
 
 <!-- GUEST INFORMATION POPUP -->
 <div id="guestModal">
+
   <div class="modalContent">
 
     <span class="close" onclick="closeModal()">&times;</span>
@@ -319,6 +330,7 @@ button:hover {
     <form id="guestForm">
 
       <label for="guestName">Full Name</label>
+
       <input
         type="text"
         id="guestName"
@@ -327,21 +339,14 @@ button:hover {
         required
       >
 
-      <label for="guestEmail">Email Address</label>
-      <input
-        type="email"
-        id="guestEmail"
-        name="email"
-        placeholder="Your email address"
-        required
-      >
+      <label for="guestPhone">Phone Number</label>
 
-      <label for="guestPhone">Phone Number (Optional)</label>
       <input
         type="tel"
         id="guestPhone"
         name="phone"
         placeholder="Your phone number"
+        required
       >
 
       <button class="submit" type="submit">
@@ -350,26 +355,36 @@ button:hover {
 
     </form>
 
-    <p id="formMessage"></p>
+    <p id="formMessage" aria-live="polite"></p>
 
   </div>
+
 </div>
 
 <script>
 
 /* ENVELOPE ANIMATION */
+let envelopeOpened = false;
+
 function openEnvelope() {
+
+  if (envelopeOpened) return;
+  envelopeOpened = true;
+
   const envelope = document.getElementById("envelope");
   const screen = document.getElementById("envelopeScreen");
 
   envelope.classList.add("open");
 
   setTimeout(() => {
+
     screen.style.opacity = "0";
 
     setTimeout(() => {
+
       screen.style.display = "none";
       document.getElementById("mainContent").style.display = "block";
+
     }, 1000);
 
   }, 1000);
@@ -390,6 +405,8 @@ function closeModal() {
 }
 
 /* GOOGLE SHEETS CONNECTION */
+
+/* REPLACE THIS WITH YOUR DEPLOYED WEB APP URL */
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwKGXyYk9y_MA4VTT6z0RX2Zj7VSpAKDjJiWz9-fai5VhGz7myEs__3d8fEX_-puqRX/exec";
 
 document.getElementById("guestForm")
@@ -402,6 +419,8 @@ document.getElementById("guestForm")
 
   button.disabled = true;
   button.textContent = "Submitting...";
+
+  message.textContent = "";
 
   try {
 
